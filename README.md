@@ -69,11 +69,11 @@ The run takes seconds. It verifies the example table, 1,002 optimum comparisons,
 
 ## Limits and review
 
-Lean 4.19.0 proves the budget equivalences at every size for both prescribed and unrestricted recipients, the boundary examples, and the mathematical reduction from Partition, including positivity and distinctness. The interpretation of these thresholds as minima over finite schedule sets is on paper. Binary encoding, bit bounds, polynomial construction time, membership in NP and the pseudopolynomial algorithm are also on paper, as are the two remarks on how close earlier hardness results come. The classification uses the standard NP-completeness of Partition. The Python implementations are unverified.
+Lean 4.19.0 proves the budget equivalences at every size for both prescribed and unrestricted recipients, the boundary examples, and the mathematical reduction from Partition, including positivity and distinctness. The [exact-cost proofs](Minima.lean) turn those thresholds into attained minima. They charge the actual spread at each prefix and cover both prescribed and unrestricted recipients. Run `sh check-lean.sh` for both modules. See the [Lean guide](lean/README.md). Binary encoding, bit bounds, polynomial construction time, membership in NP and the pseudopolynomial algorithm are on paper, as are the two remarks on how close earlier hardness results come. The classification uses the standard NP-completeness of Partition. The Python implementations are unverified.
 
 The hardness result concerns exact optimization with full advance knowledge. Unless P = NP it rules out polynomial time even for two agents. The additive offset does not transfer approximation hardness. The FPTAS in the source remains applicable.
 
-The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviewers re-derived the proofs. No human expert or journal has reviewed this work.
+The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviewers re-derived the original proofs. The exact-cost extension by dIHlHIb was also written with AI assistance. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed this work.
 
 Code is MIT licensed. Text is CC BY 4.0. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
 

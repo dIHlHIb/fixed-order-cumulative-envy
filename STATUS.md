@@ -27,11 +27,11 @@ The end-to-end reduction uses a second index convention. In `reduction k xs` the
 * `separated` and `distinctDecision` prove that the position perturbation preserves length, gives distinct positive values and preserves the budget decision. They use E = N³ and M = 2E + 1.
 * `reduce` returns an order and budget. `reduction` proves positivity and distinctness of this order and equivalence of its temporal decision to `Partition xs` for all k. To compare with the chronological input of the Python construction, use the reversed list for xs.
 
-These are threshold statements. Since there are finitely many allocations and all spreads are integral, they give the minimum-cost identity. No tie-breaking assumption is made. In particular the sorted residual order may contain ties.
+[Minima.lean](Minima.lean) proves the attained minimum-cost identity. `spread_le` equates the maximum pairwise difference test with Fits. `completion_cost_iff` and `temporal_cost_iff` prove that a certificate exists exactly when an actual exact-charge schedule fits the budget. `minimumCompletion` gives the prescribed minimum. `minimumTransfer` gives both unrestricted minima and their exact difference. No tie-breaking assumption is made. In particular the sorted residual order may contain ties.
 
 ## Checks and limits
 
-A clean copy passed verification with Lean 4.19.0 on one thread. Each of the nine printed dependency lists contains only `propext`, `Classical.choice` and `Quot.sound`. No `native_decide` is used. No `sorry` and no added axiom occurs.
+A clean copy passed verification with Lean 4.19.0 on one thread. Run `sh check-lean.sh` at the package root. The nine original and five additional dependency reports use only `propext`, `Classical.choice` and `Quot.sound`. No `native_decide` is used. No `sorry` and no added axiom occurs.
 
 Changed copies were built to test that the proofs depend on the exact constants. Each of these changes made the build fail. None is in the release.
 
@@ -43,8 +43,8 @@ Changed copies were built to test that the proofs depend on the exact constants.
 * Entries tripled in place of doubled in `doubled`.
 * Budget 15 in place of 14 in `exampleTight`.
 
-The formalization covers Theorem 1 and the correctness of the mathematical reduction in Theorem 2. Binary encoding, polynomial bit length and running time, NP-completeness of the source problem, membership in NP and the pseudopolynomial bound are outside Lean. No claim of verified software is made. The two remarks in the paper on earlier hardness results are outside Lean as well. The Python tests are finite cross-checks. The PDF is built from [paper.tex](paper.tex) by running pdfLaTeX twice.
+The formalization covers Theorem 1 and the correctness of the mathematical reduction in Theorem 2. Binary encoding, polynomial bit length and running time, NP-completeness of the source problem, membership in NP and the pseudopolynomial bound are outside Lean. No claim of verified software is made. The two remarks in the paper on earlier hardness results are outside Lean as well. The Python tests are finite cross-checks. The paper describes Transfer.lean alone. Its statement that the step from budgets to minima is only on paper is superseded by Minima.lean. The PDF is built from [paper.tex](paper.tex) by running pdfLaTeX twice.
 
 ## Review
 
-The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviewers re-derived the proofs. No human expert or journal has reviewed this work.
+The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviewers re-derived the original proofs. The new module by dIHlHIb used AI assistance. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed this work.
