@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this research note if you use the result or software."
+type: software
+title: "An exact completion identity for fixed-order cumulative envy"
+authors:
+  - name: "dIHlHIb"
+version: "1.0"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - fair division
+  - temporal allocation
+  - computational complexity
+  - Lean
+

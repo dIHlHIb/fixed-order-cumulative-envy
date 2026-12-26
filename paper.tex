@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.8in,bottom=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={An exact completion identity for fixed-order cumulative envy},pdfauthor={dIHlHIb}}
+\definecolor{ink}{HTML}{143246}
+\definecolor{sea}{HTML}{006C65}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\secname}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\ }
+\newcommand{\eqn}[1]{\[\displaystyle #1\]}
+\newcommand{\titleline}[1]{{\color{ink}\Large\bfseries #1\par}}
+\newcommand{\byline}[1]{{\sffamily\small\color{sea}#1\par}\medskip}
+\newcommand{\note}[1]{{\small #1\par}}
+\renewenvironment{abstract}{\lead{Abstract.}}{\par}
+\raggedbottom
+\begin{document}
+\titleline{An exact completion identity for fixed-order cumulative envy}
+\byline{dIHlHIb \quad December 2026}
+
+\begin{abstract}
+Goods arrive in a known order. Each goes at once to one of $n$ agents with the same additive valuation, and the largest pairwise envy is charged after every arrival. For any list of goods we insert further goods, chosen without knowing who receives the original ones, so that the following identity holds. For every prescribed assignment of the original goods, the least total charge over all placements of the inserted goods is one explicit constant plus the final spread of the original loads. As a corollary, minimizing cumulative envy in a fixed order is weakly NP-complete for every fixed $n\ge2$, even for distinct positive integers. Goldberg, Robinson and Teh [1] asked about this case and conjectured hardness. The corollary is a short step from known results, as we explain. Lean checks the identity as a statement about every budget, and the correctness of the reduction from Partition.
+\end{abstract}
+
+\secname{Prior work and what is new}
+\lead{Goldberg, Robinson and Teh} [1] study this objective. For identical valuations, a fixed order and a constant number of agents they give a pseudopolynomial algorithm and a fully polynomial-time approximation scheme (FPTAS), ask about exact polynomial time, and conjecture that there is none [1, Section 4, p.~14]. Their hardness proofs let the number of agents grow or let the order be chosen. The one-step inequality behind our lower bound is theirs [1, Appendix B.2]. A small change to their many-agent reduction already gives hardness for each fixed $n\ge4$, and hardness for two agents gives it for all larger $n$ (Section 4).
+
+\lead{Feuerstein et al.} [4] study two machines and a set of scenarios, each a subset of the jobs, and minimize the sum of the makespans over all scenarios. Our two-agent problem is exactly the special case in which the scenarios are the successive prefixes of the job list. Their hardness proof [4, Theorem 6] uses arbitrary pairs of jobs as scenarios, so it does not cover this case.
+
+\lead{New here,} as far as our search shows, is the identity for every prescribed assignment and every $n$ (Theorem 1). The classification (Theorem 2) is its corollary.
+
+\secname{1 \quad From final imbalance to cumulative envy}
+The entire order and all values are known. Each good goes irrevocably to one agent on arrival. All agents use the same additive valuation. At a load vector $x$, the maximum pairwise envy equals the spread
+\eqn{R(x) = \max_i x_i - \min_i x_i.}
+The cost is the sum of this quantity after each good, including the last. The decision question asks whether some schedule has cost at most a given nonnegative integer budget.
+
+Take any list $a_1,\ldots,a_m$ of nonnegative integers, with $m \ge 1$ and sum $S$. Let $D$ be the minimum spread after allocating just these goods to $n \ge 1$ agents, allowing empty bundles. Write $k=n-1$ and choose an integer $U>2S$. Build a new stream in the following order.
+
+\lead{Start.} Begin with $U,2U,\ldots,kU$.
+
+\lead{Repeat.} For each $i=1,\ldots,m-1$, append $k$ copies of $nU$, then $a_i$.
+
+\lead{Finish.} Append $kU,(k-1)U,\ldots,U$, then $a_m$.
+
+\lead{Theorem 1.} For any prescribed recipients of the original goods, let $r$ be their vector of loads from those goods alone. The least possible cost of a completion is $C+R(r)$, where
+\eqn{C = \bigl(k^2+(m-1)kn\bigr)U.}
+Consequently the optimum is $C+D$. For $n=1$ the two staircases and every block of large goods are empty, and both sides are zero.
+
+\secname{2 \quad A lower bound independent of the schedule}
+Write $H_t$ and $L_t$ for the maximum and minimum loads at time $t$ within a block. Time zero denotes the state just before it. If an item of value $p_t$ goes to any agent, the new maximum is at least $L_{t-1}+p_t$. Thus
+\eqn{H_{t-1}-L_{t-1} \ \ge\ H_{t-1}+p_t-H_t.}
+
+\lead{Block lemma.} For $k=n-1$ consecutive goods, the sum of the $k+1$ spreads starting just before the first and ending just after the last is at least the total value of the goods.
+
+The one-step inequality is from [1, Appendix B.2, p.~27]. Sum it over this block and include the last spread. After cancellation the lower bound is
+\eqn{p_1+\cdots+p_k + H_0-L_k.}
+At least one agent received none of the $k$ goods. Its load lies between $L_k$ and $H_0$. Equality holds if each good goes to a current minimum and makes it a current maximum, and if $L_k=H_0$. Ties are allowed throughout.
+
+\secname{Charging the prefixes exactly once}
+Assume $n \ge 2$. During the first $k-1$ arrivals there is still an empty bundle, so each spread is at least the value just assigned. These prefixes contribute at least $k(k-1)U/2$.
+
+Use the block lemma on every group of $k$ copies of $nU$ and on the descending staircase. Each group includes the prefix immediately before its first large good. For the first group this is the end of the initial staircase. For every subsequent group it is the prefix ending with the preceding original good. These intervals are disjoint. The contributions are at least $(m-1)knU$ and $k(k+1)U/2$, respectively.
+
+All prefixes except the final one have now been charged, for a total of at least $C$. The final loads have the form $r_i+q_iU$ for nonnegative integers $q_i$. If all $q_i$ coincide, the spread is $R(r)$. Otherwise two base loads differ by at least $U$, and the spread is at least
+\eqn{U-S > S \ge R(r).}
+This proves the lower bound even for schedules that place the large goods unevenly. In particular the final good has its own uncharged prefix. This is why the construction ends with an original good.
+
+\secname{3 \quad Completing any prescribed assignment}
+Call an agent's load from the large goods its base. The rest is its residual. A gap of $U$ in bases determines the order of actual loads because all residuals are in $[0,S]$.
+
+\lead{Initial staircase.} Give each initial good to a different agent. The first $k-1$ spreads are exactly their respective item values. The bases in increasing order are $0,U,\ldots,kU$. We may choose the order of agent labels freely.
+
+\lead{Repeated blocks.} Suppose the bases are $b,b+U,\ldots,b+kU$. Give one $nU$ good to each of the bottom $k$ agents, in that order. Each moves from minimum to maximum. The old top stays put and becomes the new bottom, so $L_k=H_0$. The bases are again consecutive, starting at $b+kU$. The order rotates by moving its last label to the front. Giving the next original good to its prescribed owner preserves this order.
+
+\lead{Choice of labels.} Let $s_i$ be the prescribed residual of agent $i$ just before the last original good. Choose a list $u,v_1,\ldots,v_k$ in nondecreasing order of $s_i$. Arrange for the increasing base order just before the descending staircase to be $v_1,\ldots,v_k,u$. This is possible by undoing the $m-1$ rotations when choosing the initial labels.
+
+\lead{Descending staircase.} Write $B$ for the top base. Give $v_j$ the good of value $(k+1-j)U$. This takes its base to $B$. At each move the recipient was a minimum and becomes a maximum, since the agents already at $B$ have no larger residual. Agent $u$ stays at $B+s_u$, the original maximum and final minimum. Every block therefore has equality in the lemma. After the last prescribed good all bases agree, so the final spread is $R(r)$. This proves Theorem 1.
+
+\secname{Example with three agents}
+For $a=(3,2,1)$, assign the three goods to A, B and C respectively. Take $U=13$. Each row lists consecutive arrivals and the spread after each. The middle three rows each charge one block, starting with the preceding arrival.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Values & Recipients & Spreads & Sum \\
+\hline
+13 & B & 13 & 13 \\
+26, 39, 39 & A, C, B & 26, 26, 26 & 78 \\
+3, 39, 39 & A, A, C & 23, 29, 26 & 78 \\
+2, 26, 13 & B, B, A & 24, 12, 3 & 39 \\
+1 & C & 2 & 2 \\
+\hline
+\end{tabular}
+\end{center}
+The offset is $208$ and the final spread is $2$, so the optimum is $210$. With integer loads summing to six, a spread below two would require three equal loads of two, impossible with a good of value three.
+
+\secname{4 \quad A corollary on complexity}
+\lead{Theorem 2.} For every fixed $n \ge 2$, the fixed-order decision problem with identical additive valuations is weakly NP-complete for binary-encoded positive integers, even if all item values are distinct.
+
+\lead{Hardness.} Start with a nonempty Partition instance [2] of positive integers with sum $T$. Double each entry and append $n-2$ copies of $T$. The new sum is $nT$. Equal loads require each copy of $T$ to occupy its own bundle, leaving the doubled entries to fill two bundles of total $T$ each. This is possible exactly when the original instance has an equal partition. This also covers odd $T$.
+
+Apply Theorem 1 with $U=2nT+1$ and budget $C$. The answer is yes exactly when $D=0$. There are $N=n(m+1)-1$ arrivals for $m$ padded goods, with largest value at most $nU$. Both the sequence and budget have polynomial binary length and can be computed in polynomial time.
+
+\lead{Distinct values.} For the expanded sequence $p_1,\ldots,p_N$, set $E=N^3$ and $M=2E+1$. Replace $p_t$ by $Mp_t+t$ and the budget by $MC+E$. Residues modulo $M$ separate all values. For any schedule the added load on each agent at any prefix lies between zero and $N^2$. The spread changes from the scaled spread by at most $N^2$ in either direction. Thus the total error is at most $E$. A yes witness still fits. On a no instance every original cost is at least $C+1$, so every new cost is at least $M(C+1)-E>MC+E$. The transformation costs only polynomially many bits.
+
+\lead{Upper bounds.} A list of recipients is a polynomial certificate. For total value $V$ one can store the least cost for each reachable load vector after each prefix, extending it by each possible recipient. There are at most $(V+1)^n$ vectors per layer, giving pseudopolynomial time for fixed $n$. For one agent the cost is always zero.
+
+\secname{How much of the hardness was already within reach}
+\lead{Four or more agents.} Let $n\ge4$ and let positive integers $a_1,\ldots,a_m$ sum to $(n-2)B$. Consider the order $B,a_1,\ldots,a_m,B$ followed by $m+1$ zeros, with budget $(m+1)B$. Splitting the $a_i$ into $n-2$ bundles of value $B$ is NP-complete, by the padding above with $n-2$ in place of $n$. The order is a small change to the reduction in [1, Theorem 1], which also places the goods between two equal large ones and ends with zeros. If such a split exists, the budget suffices. Conversely, let $d$ be the load of the recipient of the second $B$ just before it arrives. Each of the first $m+1$ spreads is at least $B-d$. Each of the last $m+2$ is at least $d$, because the final mean load is $B$. The total is at least $(m+1)B+d$, so the budget forces $d=0$ and equal final loads. This settles the question for $n\ge4$ without Theorem 1. The perturbation above again makes the values positive and distinct.
+
+\lead{From two agents to more.} Let $n\ge3$, and let $p_1,\ldots,p_m$ be an instance for two agents with prefix sums $W_t$, total $S$ and optimum $z$. Place $n-2$ goods of value $B>2S$ before $2p_1,\ldots,2p_m$. The new optimum for $n$ agents is $(n-2+m)B-\sum_t W_t+z$. To see this, note that each of the first $n-2$ spreads is at least $B$. If two of these goods share an agent, every later spread is at least $2B-2S>B$. Otherwise, moving a later good from an agent holding a $B$ to one of the other two agents raises no spread, and the spread is then $B$ minus the smaller of those two loads. Hence hardness needs only the case $n=2$. Neither remark gives the identity for prescribed assignments.
+
+\secname{Related models and limits}
+For two agents we choose signs, in a given order, to minimize the sum of absolute prefix sums. Dobler and N\"ollenburg [3] study the same sum when the signed numbers are given and the order is chosen. In the model of [4] with all prefixes as scenarios, each spread equals twice the two-machine makespan minus the prefix total.
+
+The whole sequence must be known in advance, and the inserted goods must be placed with knowledge of the prescribed assignment. The offset $C$ is large, so approximation hardness does not transfer. The FPTAS in [1] still applies. The identity holds for the stream before the perturbation to distinct values.
+
+\lead{What is checked by machine.} Lean 4.19.0 with Std proves, for all $n$, $m$ and $U>2S$, that a budget suffices for a prescribed assignment exactly when it is at least $C+R(r)$. It proves the same for free assignments, and the equivalence of the reduced instance with Partition, including positive and distinct values. Only on paper are the step from budgets to minima (each set of schedules is finite and nonempty), the NP-completeness of Partition [2], the polynomial size and running time, membership in NP, the pseudopolynomial bound, and the two remarks above. Python programs, which are not verified, compared 1,002 optima with the formula.
+
+\lead{Use of AI.} The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviewers re-derived the proofs. No human expert or journal has reviewed this work.
+
+\secname{References}
+\note{[1] \href{https://arxiv.org/abs/2610.09843}{P. W. Goldberg, I. Robinson and N. Teh. Minimizing Cumulative Envy in Allocating a Sequence of Items. SAGT 2026. Full version, arXiv:2610.09843.}}
+
+\note{[2] M. R. Garey and D. S. Johnson. Computers and Intractability. W. H. Freeman, 1979. SP12, Partition.}
+
+\note{[3] \href{https://doi.org/10.4230/LIPIcs.WADS.2025.22}{A. Dobler and M. N\"ollenburg. On Minimizing Wiggle in Stacked Area Charts. WADS 2025, Problem 3.}}
+
+\note{[4] \href{https://doi.org/10.1007/s10951-016-0484-y}{E. Feuerstein et al. Minimizing worst-case and average-case makespan over scenarios. J. Scheduling 20 (2017), 545--555.}}
+
+\end{document}
