@@ -1,6 +1,6 @@
 # Exact completion and attainment
 
-By dIHlHIb. AI systems assisted with the proofs and text. No human or journal review.
+By dIHlHIb. AI systems wrote the proofs and text. No human or journal review.
 
 Run `sh check-lean.sh` from the package root with Lean 4.19.0. The script builds Transfer.lean and Minima.lean in a fresh temporary directory on one thread and prints the dependencies.
 

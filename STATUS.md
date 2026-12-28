@@ -43,7 +43,7 @@ Changed copies were built to test that the proofs depend on the exact constants.
 * Entries tripled in place of doubled in `doubled`.
 * Budget 15 in place of 14 in `exampleTight`.
 
-The formalization covers Theorem 1 and the correctness of the mathematical reduction in Theorem 2. Binary encoding, polynomial bit length and running time, NP-completeness of the source problem, membership in NP and the pseudopolynomial bound are outside Lean. No claim of verified software is made. The two remarks in the paper on earlier hardness results are outside Lean as well. The Python tests are finite cross-checks. The paper describes Transfer.lean alone. Its statement that the step from budgets to minima is only on paper is superseded by Minima.lean. The PDF is built from [paper.tex](paper.tex) by running pdfLaTeX twice.
+The formalization covers Theorem 1 and the correctness of the mathematical reduction in Theorem 2. Binary encoding, polynomial bit length and running time, NP-completeness of the source problem, membership in NP and the pseudopolynomial bound are outside Lean. No claim of verified software is made. The two remarks in the paper on earlier hardness results are outside Lean as well. The Python tests are finite cross-checks. Minima.lean derives the attained minima from the budget results. To build the PDF from [paper.tex](paper.tex), run pdfLaTeX twice.
 
 ## Review
 
